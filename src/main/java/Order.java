@@ -1,15 +1,22 @@
-
 import java.util.ArrayList;
 import java.util.stream.Collectors;
-
+import java.util.stream.DoubleStream;
 public class Order {
-    private ArrayList<Product> products;
+    private ArrayList<Product>products;
+
+    public String getOrderType() {
+        return orderType;
+    }
+
+    public void setOrderType(String orderType) {
+        this.orderType = orderType;
+    }
 
     // Constructor
+    private String orderType;
     public Order() {
         this.products = new ArrayList<>();
     }
-
     // Getter
     public ArrayList<Product> getProducts() {
         return products;
@@ -19,29 +26,31 @@ public class Order {
     public void addProduct(Product product) {
         products.add(product);
     }
-
     // Remove product
     public void removeProduct(Product product) {
         products.remove(product);
     }
-
     // Calculate total price using Stream
     public double getTotalPrice() {
         return products.stream()
                 .mapToDouble(Product::getPrice)
                 .sum();
     }
-
+    public double getTax() {
+        return getTotalPrice() * 0.10;
+    }
+    public double getTotalWithTax() {
+        return DoubleStream.of(getTotalPrice(), getTax())
+                .sum();
+    }
     // Check if order is empty
     public boolean isEmpty() {
         return products.isEmpty();
     }
-
     // Cancel order
     public void cancelOrder() {
         products.clear();
     }
-
     // Display all products using Stream
     public String displayProducts() {
         return products.stream()

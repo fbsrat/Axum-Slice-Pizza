@@ -16,6 +16,7 @@ public class pizzaUserInterface {
     private static final String YELLOW = "\u001B[33m";
     private static final String CYAN = "\u001B[36m";
     private static final String PURPLE = "\u001B[35m";
+
     private final Scanner scanner;
     private Order order;
     private final RecieptFileManager receiptFileManager;
@@ -112,9 +113,7 @@ public class pizzaUserInterface {
 
     // 3. Add Pizza Screen
     private void addPizza() {
-
         System.out.println("\n===== SELECT YOUR CRUST =====");
-
         String[] crusts = {
               GREEN+"Thin"+RESET,
              PURPLE+"Regular"+RESET,
@@ -267,7 +266,6 @@ public class pizzaUserInterface {
                 RegularTopping::new
         );
     }
-
     // 8. Generic Topping Selection Method
     private <T extends PizzaTopping> void selectToppings(
             Pizza pizza,
@@ -300,7 +298,6 @@ public class pizzaUserInterface {
         pizza.addTopping(topping);
 
         System.out.println(topping + " added successfully!");
-
         System.out.println("Selected toppings: "
                 + pizza.displayToppings());
 
@@ -602,9 +599,9 @@ public class pizzaUserInterface {
                 "\n===== 💳 CHECKOUT =====" + RESET);
 
         displayShoppingCart();
-
-        System.out.println("1) Confirm Order");
-        System.out.println("0) Cancel Order");
+        selectOrderType();
+        System.out.println(CYAN+"1) Confirm Order👍👍👍"+RESET);
+        System.out.println(RED+"0) Cancel Order 👎👎👎"+RESET);
 
         int choice = readChoice("Select option: ", 0, 1);
 
@@ -754,5 +751,23 @@ public class pizzaUserInterface {
 
         System.out.println("══════════════════════════════════════════");
     }
+    private void selectOrderType() {
 
+        System.out.println(CYAN +
+                "\n===== ORDER TYPE =====" + RESET);
+
+        ArrayList<String> options = new ArrayList<>();
+
+        options.add("🍽️ For Here");
+        options.add("🥡 To Go");
+
+        IntStream.range(0, options.size())
+                .forEach(i -> System.out.println(
+                        (i + 1) + ") " + options.get(i)));
+
+        int choice = readChoice(
+                "Select order type: ", 1, options.size());
+
+        order.setOrderType(options.get(choice - 1));
+    }
 }
