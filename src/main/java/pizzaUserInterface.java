@@ -600,6 +600,7 @@ public class pizzaUserInterface {
 
         displayShoppingCart();
         selectOrderType();
+        selectPaymentMethod();
         System.out.println(CYAN+"1) Confirm Order👍👍👍"+RESET);
         System.out.println(RED+"0) Cancel Order 👎👎👎"+RESET);
 
@@ -769,5 +770,28 @@ public class pizzaUserInterface {
                 "Select order type: ", 1, options.size());
 
         order.setOrderType(options.get(choice - 1));
+
+    }
+    private void selectPaymentMethod() {
+
+        System.out.println(CYAN +
+                "\n===== PAYMENT METHOD =====" + RESET);
+
+        ArrayList<String> options = new ArrayList<>();
+
+        options.add("💵 Cash");
+        options.add("💳 Credit Card");
+        options.add("💳 Debit Card");
+        options.add("📱 Apple Pay");
+        options.add("📱 Google Pay");
+
+        IntStream.range(0, options.size())
+                .forEach(i -> System.out.println(
+                        (i + 1) + ") " + options.get(i)));
+
+        int choice = readChoice(
+                "Select payment method: ", 1, options.size());
+
+        order.setPaymentMethod(options.get(choice - 1));
     }
 }

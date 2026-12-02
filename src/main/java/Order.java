@@ -4,6 +4,15 @@ import java.util.stream.DoubleStream;
 public class Order {
     private ArrayList<Product>products;
 
+    public String getPaymentMethod() {
+        return paymentMethod;
+    }
+
+    public void setPaymentMethod(String paymentMethod) {
+        this.paymentMethod = paymentMethod;
+    }
+
+    private String paymentMethod;
     public String getOrderType() {
         return orderType;
     }
