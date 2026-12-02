@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.Arrays;
 import java.util.List;
@@ -34,10 +35,10 @@ public class pizzaUserInterface {
             System.out.println("              ORDER MENU");
             System.out.println("====================================" + RESET);
 
-            System.out.println("1) New Order");
-            System.out.println("0) Exit");
+            System.out.println(CYAN+"1) New Order"+RESET);
+            System.out.println(PURPLE+"0) Exit"+RESET);
 
-            int choice = readChoice("Select option: ", 0, 1);
+            int choice = readChoice("Select option:👋👋 ", 0, 1);
 
             if (choice == 1) {
                 order = new Order();
@@ -115,10 +116,10 @@ public class pizzaUserInterface {
         System.out.println("\n===== SELECT YOUR CRUST =====");
 
         String[] crusts = {
-                "Thin",
-                "Regular",
-                "Thick",
-                "Cauliflower"
+              GREEN+"Thin"+RESET,
+             PURPLE+"Regular"+RESET,
+              CYAN +"Thick"+RESET,
+                GREEN+"Cauliflower"+RESET
         };
 
         displayOptions(crusts);
@@ -331,8 +332,8 @@ public class pizzaUserInterface {
     private void selectSides(Pizza pizza) {
 
         String[] sides = {
-                "Red Pepper",
-                "Parmesan"
+                "Red Pepper🌶️🌶️",
+                "Parmesan🧀🧀"
         };
 
         selectFreeOptions(
@@ -375,54 +376,65 @@ public class pizzaUserInterface {
 
     // 12. Add Drink Screen
     private void addDrink() {
+            System.out.println("\n===== ADD DRINK =====");
 
-        System.out.println("\n===== ADD DRINK =====");
+            String[] sizes = {
+                    "Small",
+                    "Medium",
+                    "Large"
+            };
 
-        String[] sizes = {
-                "Small",
-                "Medium",
-                "Large"
-        };
+            String[] drinkOptions = {
+                    "Small  - $2.00",
+                    "Medium - $2.50",
+                    "Large  - $3.00"
+            };
 
-        String[] drinkOptions = {
-                "Small  - $2.00",
-                "Medium - $2.50",
-                "Large  - $3.00"
-        };
+            displayOptions(drinkOptions);
 
-        displayOptions(drinkOptions);
+            int choice = readChoice(
+                    "Select size: ", 1, sizes.length);
 
-        int choice = readChoice(
-                "Select size: ", 1, sizes.length);
+            String size = sizes[choice - 1];
 
-        String size = sizes[choice - 1];
+            // Available drink flavors
+            ArrayList<String> flavors = new ArrayList<>();
 
-        System.out.print("Enter drink flavor: ");
+        flavors.add("🔴 Coca-Cola");
+        flavors.add("🟢🍋 Sprite");
+        flavors.add("🟠🍊 Fanta");
+        flavors.add("🔴⚪🔵 Pepsi");
+        flavors.add("🟤 Dr Pepper");
+        flavors.add("🍋 Lemonade");
+        flavors.add("🍊 Orange Juice");
+            System.out.println("\n===== DRINK FLAVORS =====");
 
-        String flavor = scanner.nextLine().trim();
+            // Display flavors using streams
+            IntStream.range(0, flavors.size())
+                    .forEach(i -> System.out.println(
+                            (i + 1) + ") " + flavors.get(i)));
 
-        while (flavor.isEmpty()) {
+            int flavorChoice = readChoice(
+                    "Select flavor: ", 1, flavors.size());
 
-            System.out.print("Please enter a flavor: ");
+            String flavor = flavors.get(flavorChoice - 1);
 
-            flavor = scanner.nextLine().trim();
+            boolean ice = readYesNo(
+                    "Would you like ice in your drink? (Y/N): ");
+
+            // Polymorphism
+            Product drink = new Drink(size, flavor, ice);
+
+            order.addProduct(drink);
+
+            System.out.println("\n" + size + " " + flavor
+                    + " added successfully!");
         }
-
-        boolean ice = readYesNo(
-                "Would you like ice in your drink? (Y/N): ");
-
-        // Polymorphism
-        Product drink = new Drink(size, flavor, ice);
-
-        order.addProduct(drink);
-
-        System.out.println("\nDrink added successfully!");
-    }
 
     // 13. Add Garlic Knots Screen
     private void addGarlicKnots() {
 
-        System.out.println("\n===== GARLIC KNOTS =====");
+        System.out.println("\n===== GARLIC KNOTS 🧄🧄=====");
 
         System.out.println("Price: $1.50 each");
 
@@ -703,8 +715,6 @@ public class pizzaUserInterface {
                 + RESET);
 
         // 1. Table headings
-        System.out.printf("%-25s %5s %10s%n",
-                "Item", "Qty", "Price");
 
         System.out.println("──────────────────────────────────────────");
 
@@ -715,7 +725,6 @@ public class pizzaUserInterface {
 
             if (product instanceof Drink) {
                 name = "🥤 " + ((Drink) product).getFlavor();
-
             } else if (product instanceof Pizza) {
                 name = "🍕 " + name;
 
@@ -732,11 +741,16 @@ public class pizzaUserInterface {
         });
 
         System.out.println("──────────────────────────────────────────");
+        System.out.printf("%-30s %12s%n",
+                "Subtotal:", String.format("$%.2f", order.getTotalPrice()));
 
-        // 3. Total price
-        System.out.printf(GREEN + "%-31s %10s%n" + RESET,
-                "ORDER TOTAL",
-                String.format("$%.2f", order.getTotalPrice()));
+        System.out.printf("%-30s %12s%n",
+                "Tax (10%):", String.format("$%.2f", order.getTax()));
+
+        System.out.println("──────────────────────────────────────────");
+
+        System.out.printf("%-30s %12s%n",
+                "ORDER TOTAL:", String.format("$%.2f", order.getTotalWithTax()));
 
         System.out.println("══════════════════════════════════════════");
     }
