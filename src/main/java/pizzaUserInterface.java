@@ -8,6 +8,7 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.IntStream;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class pizzaUserInterface {
     private static final String RESET = "\u001B[0m";
@@ -608,6 +609,11 @@ public class pizzaUserInterface {
 
         if (choice == 1) {
 
+            // Process cash payment
+            if ("💵 Cash".equals(order.getPaymentMethod())) {
+                processCashPayment();
+            }
+
             if (receiptFileManager.saveReceipt(order)) {
 
                 System.out.println("Order confirmed!");
@@ -782,9 +788,6 @@ public class pizzaUserInterface {
         options.add("💵 Cash");
         options.add("💳 Credit Card");
         options.add("💳 Debit Card");
-        options.add("📱 Apple Pay");
-        options.add("📱 Google Pay");
-
         IntStream.range(0, options.size())
                 .forEach(i -> System.out.println(
                         (i + 1) + ") " + options.get(i)));
@@ -793,5 +796,38 @@ public class pizzaUserInterface {
                 "Select payment method: ", 1, options.size());
 
         order.setPaymentMethod(options.get(choice - 1));
+    }
+    private void processCashPayment() {
+
+        double total = order.getTotalWithTax();
+
+        System.out.printf("Amount due: $%.2f%n", total);
+
+        double cash = Stream.generate(() -> {
+
+                    System.out.print("Enter cash amount: $");
+                    double amount = scanner.nextDouble();
+                    scanner.nextLine();
+
+                    return amount;
+                })
+                .filter(amount -> {
+
+                    if (amount < total) {
+                        System.out.printf(
+                                "Insufficient cash. You need $%.2f more.%n",
+                                total - amount);
+                        return false;
+                    }
+
+                    return Double.isFinite(amount);
+                })
+                .findFirst()
+                .orElseThrow();
+
+        double change = cash - total;
+
+        System.out.printf("Cash received: $%.2f%n", cash);
+        System.out.printf("Change: $%.2f%n", change);
     }
 }

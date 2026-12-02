@@ -71,8 +71,13 @@ public class Order {
     @Override
     public String toString() {
         return "===== AXUM-SLICE PIZZA =====\n" +
+                "Order Type: " + getOrderType() +
+                "\nPayment Method: " + getPaymentMethod() +
+                "\n============================\n" +
                 displayProducts() +
                 "\n============================" +
-                "\nTotal: $" + String.format("%.2f", getTotalPrice());
+                "\nSubtotal: $" + String.format("%.2f", getTotalPrice()) +
+                "\nTax (10%): $" + String.format("%.2f", getTax()) +
+                "\nTotal: $" + String.format("%.2f", getTotalWithTax());
     }
 }
