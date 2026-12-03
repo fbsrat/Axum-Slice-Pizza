@@ -1,5 +1,6 @@
+package Pizza;
 
-    public class CheeseTopping extends PizzaTopping {
+public class CheeseTopping extends PizzaTopping {
         // Constructor
         public CheeseTopping(String name, boolean extra) {
             super(name, extra);

@@ -1,3 +1,5 @@
+package Pizza;
+
 public class Veggie extends Pizza {
         public Veggie() {
 

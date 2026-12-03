@@ -1,3 +1,5 @@
+package Pizza;
+
 import java.util.ArrayList;
 import java.util.stream.Collectors;
 import java.util.stream.DoubleStream;
@@ -71,7 +73,7 @@ public class Order {
     @Override
     public String toString() {
         return "===== AXUM-SLICE PIZZA =====\n" +
-                "Order Type: " + getOrderType() +
+                "Pizza.Order Type: " + getOrderType() +
                 "\nPayment Method: " + getPaymentMethod() +
                 "\n============================\n" +
                 displayProducts() +

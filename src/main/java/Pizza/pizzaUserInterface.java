@@ -1,3 +1,5 @@
+package Pizza;
+import Drink.Drink;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.Arrays;
@@ -37,7 +39,7 @@ public class pizzaUserInterface {
             System.out.println("              ORDER MENU");
             System.out.println("====================================" + RESET);
 
-            System.out.println(CYAN+"1) New Order"+RESET);
+            System.out.println(CYAN+"1) New Pizza.Order"+RESET);
             System.out.println(PURPLE+"0) Exit"+RESET);
 
             int choice = readChoice("Select option:👋👋 ", 0, 1);
@@ -52,7 +54,7 @@ public class pizzaUserInterface {
         }
     }
 
-    // 2. Order Screen
+    // 2. Pizza.Order Screen
     private void displayOrderScreen() {
 
         while (true) {
@@ -64,18 +66,18 @@ public class pizzaUserInterface {
             System.out.println("\n===== ORDER SCREEN =====");
 
             String[] options = {
-                    CYAN + "🍕 Add Pizza" + RESET,
-                    CYAN + "🥤 Add Drink" + RESET,
+                    CYAN + "🍕 Add Pizza.Pizza" + RESET,
+                    CYAN + "🥤 Add Drink.Drink" + RESET,
                     CYAN + "🥖 Add Garlic Knots" + RESET,
                     CYAN + "💳 Checkout" + RESET,
-                    PURPLE + "⭐ Add Signature Pizza" + RESET
+                    PURPLE + "⭐ Add Signature Pizza.Pizza" + RESET
             };
 
 
 
             displayOptions(options);
 
-            System.out.println("0) Cancel Order");
+            System.out.println("0) Cancel Pizza.Order");
 
             int choice = readChoice(
                     "Select option: ", 0, options.length);
@@ -106,13 +108,13 @@ public class pizzaUserInterface {
 
                 case 0:
                     order.cancelOrder();
-                    System.out.println("Order cancelled.");
+                    System.out.println("Pizza.Order cancelled.");
                     return;
             }
         }
     }
 
-    // 3. Add Pizza Screen
+    // 3. Add Pizza.Pizza Screen
     private void addPizza() {
         System.out.println("\n===== SELECT YOUR CRUST =====");
         String[] crusts = {
@@ -163,7 +165,7 @@ public class pizzaUserInterface {
 
         order.addProduct(pizza);
 
-        System.out.println("\nPizza added successfully!");
+        System.out.println("\nPizza.Pizza added successfully!");
     }
 
     // 4. Topping Category Menu
@@ -372,7 +374,7 @@ public class pizzaUserInterface {
         }
     }
 
-    // 12. Add Drink Screen
+    // 12. Add Drink.Drink Screen
     private void addDrink() {
             System.out.println("\n===== ADD DRINK =====");
 
@@ -448,7 +450,7 @@ public class pizzaUserInterface {
                 "\nGarlic knots added successfully!");
     }
 
-    // 14. Add Signature Pizza Screen
+    // 14. Add Signature Pizza.Pizza Screen
     private void addSignaturePizza() {
 
         System.out.println("\n===== SIGNATURE PIZZAS =====");
@@ -473,7 +475,7 @@ public class pizzaUserInterface {
                         pizza.getPrice())
         );
 
-        System.out.println("0) Back to Order Screen");
+        System.out.println("0) Back to Pizza.Order Screen");
 
         int choice = readChoice(
                 "Select pizza: ", 0, signaturePizzas.size());
@@ -502,7 +504,7 @@ public class pizzaUserInterface {
                 "\nSignature pizza added successfully!");
     }
 
-    // 15. Customize Signature Pizza
+    // 15. Customize Signature Pizza.Pizza
     private void customizeSignaturePizza(Pizza pizza) {
 
         while (true) {
@@ -540,7 +542,7 @@ public class pizzaUserInterface {
         }
     }
 
-    // 16. Remove Signature Pizza Toppings
+    // 16. Remove Signature Pizza.Pizza Toppings
     private void removeToppings(Pizza pizza) {
 
         while (true) {
@@ -602,8 +604,8 @@ public class pizzaUserInterface {
         displayShoppingCart();
         selectOrderType();
         selectPaymentMethod();
-        System.out.println(CYAN+"1) Confirm Order👍👍👍"+RESET);
-        System.out.println(RED+"0) Cancel Order 👎👎👎"+RESET);
+        System.out.println(CYAN+"1) Confirm Pizza.Order👍👍👍"+RESET);
+        System.out.println(RED+"0) Cancel Pizza.Order 👎👎👎"+RESET);
 
         int choice = readChoice("Select option: ", 0, 1);
 
@@ -616,10 +618,10 @@ public class pizzaUserInterface {
 
             if (receiptFileManager.saveReceipt(order)) {
 
-                System.out.println("Order confirmed!");
+                System.out.println("Pizza.Order confirmed!");
 
                 System.out.println(
-                        "Thank you for choosing Axum-Slice Pizza!");
+                        "Thank you for choosing Axum-Slice Pizza.Pizza!");
 
                 return true;
             }
@@ -633,7 +635,7 @@ public class pizzaUserInterface {
 
             order.cancelOrder();
 
-            System.out.println("Order cancelled.");
+            System.out.println("Pizza.Order cancelled.");
 
             return true;
         }
@@ -737,7 +739,7 @@ public class pizzaUserInterface {
                 quantity = ((GarlicKnots) product).getQuantity();
             }
 
-            // 2. Product name, quantity and price
+            // 2. Pizza.Product name, quantity and price
             System.out.printf("%-25s %5d %10s%n",
                     name,
                     quantity,

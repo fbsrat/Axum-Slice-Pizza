@@ -1,5 +1,6 @@
+package Pizza;
 
-    public class GarlicKnots implements Product {
+public class GarlicKnots implements Product {
 
         private int quantity;
 

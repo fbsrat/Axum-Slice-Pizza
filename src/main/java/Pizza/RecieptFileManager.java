@@ -1,3 +1,5 @@
+package Pizza;
+
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -37,7 +39,7 @@ public class RecieptFileManager {
                 writer.write("===== AXUM-SLICE PIZZA =====");
                 writer.newLine();
 
-                writer.write("Order Date: " + LocalDateTime.now());
+                writer.write("Pizza.Order Date: " + LocalDateTime.now());
                 writer.newLine();
                 writer.newLine();
 

@@ -1,5 +1,6 @@
+package Pizza;
 
-    public abstract class PizzaTopping {
+public abstract class PizzaTopping {
 
         private String name;
         private boolean extra;

@@ -1,12 +1,19 @@
-public class Drink implements Product{
+package Drink;
+
+import Pizza.Product;
+
+public class Drink implements Product {
 
         private String size;
         private String flavor;
 
+    private boolean ice;
+
         // Constructor
-        public Drink(String size, String flavor) {
+        public Drink(String size, String flavor,boolean ice ) {
             this.size = size;
             this.flavor = flavor;
+            this.ice=ice;
         }
 
         // Getters and setters
@@ -25,6 +32,14 @@ public class Drink implements Product{
         public void setFlavor(String flavor) {
             this.flavor = flavor;
         }
+
+    public boolean isIce() {
+        return ice;
+    }
+
+    public void setIce(boolean ice) {
+        this.ice = ice;
+    }
 
         // Calculate drink price
         @Override
@@ -48,9 +63,10 @@ public class Drink implements Product{
         // Display drink details
         @Override
         public String toString() {
-            return "Drink: " + flavor +
-                    "\nSize: " + size +
-                    "\nPrice: $" + String.format("%.2f", getPrice());
+                return "Drink.Drink: " + flavor +
+                        "\nSize: " + size +
+                        "\nIce: " + (ice ? "Yes" : "No") +
+                        "\nPrice: $" + String.format("%.2f", getPrice());
         }
     }
 

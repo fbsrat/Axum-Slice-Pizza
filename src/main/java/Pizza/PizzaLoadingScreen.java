@@ -1,3 +1,5 @@
+package Pizza;
+
 import javax.swing.*;
 import java.awt.*;
     public class PizzaLoadingScreen extends JPanel {
@@ -33,7 +35,7 @@ import java.awt.*;
             g2.setFont(new Font("Arial", Font.BOLD, 26));
             g2.drawString("AXUM-SLICE PIZZA", 65, 45);
 
-            // Pizza dough
+            // Pizza.Pizza dough
             g2.setColor(new Color(205, 145, 75));
             g2.fillOval(90, 80, 220, 220);
 
