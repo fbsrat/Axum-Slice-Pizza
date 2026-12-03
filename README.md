@@ -260,8 +260,16 @@ Order history and sales reports.
 Online ordering system.
 
 Developed with creativity, curiosity, and a passion for learning Java.
-
+these will be some pictures from my application
 <img width="1326" height="894" alt="Screenshot (119)" src="https://github.com/user-attachments/assets/e05a5c1f-04a3-45c0-92de-475511de8450" />
+<img width="1784" height="962" alt="Screenshot (120)" src="https://github.com/user-attachments/assets/195b9946-f0c3-4592-98c2-b18c3118befc" />
+<img width="1785" height="895" alt="Screenshot (121)" src="https://github.com/user-attachments/assets/eee386fe-5763-469a-ba47-35e8341c57fb" />
+<img width="1703" height="872" alt="Screenshot (122)" src="https://github.com/user-attachments/assets/6dcb7fa1-f608-427a-9a10-621eddbb2c60" />
+<img width="1743" height="882" alt="Screenshot (123)" src="https://github.com/user-attachments/assets/acc4a1bc-63bf-4895-a913-3c966ae2775a" />
+<img width="1742" height="871" alt="Screenshot (124)" src="https://github.com/user-attachments/assets/7967a065-e0d6-417f-a2bb-8257f8f2829e" />
+<img width="1632" height="826" alt="Screenshot (125)" src="https://github.com/user-attachments/assets/c786bec2-46ee-4979-87fd-8b1fc21a6491" />
+<img width="1594" height="850" alt="Screenshot (126)" src="https://github.com/user-attachments/assets/090dc31e-1c39-43f8-a331-449a10863595" />
+<img width="1683" height="915" alt="Screenshot (127)" src="https://github.com/user-attachments/assets/5148b4f6-e5d0-4985-b67a-7ac7e5024acc" />
 
 🍕 Axum-Slice Pizza — Fresh Taste. 
 
