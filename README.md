@@ -35,9 +35,6 @@ Confirm or cancel orders.
 Generate and save order receipts.
 
 🎨 My Personal Touch
-
-To make my application different, I added several features beyond the basic assignment requirements.
-
 Animated pizza preparation startup screen using Java Swing.
 
 Colorful console menus using ANSI color codes.
