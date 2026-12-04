@@ -1,5 +1,7 @@
 package Pizza;
 
+import java.math.BigDecimal;
+
 public class CheeseTopping extends PizzaTopping {
         // Constructor
         public CheeseTopping(String name, boolean extra) {
@@ -8,23 +10,29 @@ public class CheeseTopping extends PizzaTopping {
 
         // Calculate cheese topping price
         @Override
-        public double getPrice(int size) {
+        public BigDecimal getPrice(int size) {
+            BigDecimal price = switch (size) {
+                case 8 -> Price.SMALL_CHEESE.getPrice();
+                case 12 -> Price.MEDIUM_CHEESE.getPrice();
+                case 16 -> Price.LARGE_CHEESE.getPrice();
+                default -> BigDecimal.ZERO;
+            };
 
-            switch (size) {
-                case 8:
-                    return 0.75 + (isExtra() ? 0.30 : 0);
-
-                case 12:
-                    return 1.50 + (isExtra() ? 0.60 : 0);
-
-                case 16:
-                    return 2.25 + (isExtra() ? 0.90 : 0);
-
-                default:
-                    throw new IllegalArgumentException("Invalid pizza size");
+            if (isExtra()) {
+                price = price.add(switch (size) {
+                    case 8 -> Price.SMALL_EXTRA_CHEESE.getPrice();
+                    case 12 -> Price.MEDIUM_EXTRA_CHEESE.getPrice();
+                    case 16 -> Price.LARGE_EXTRA_CHEESE.getPrice();
+                    default -> BigDecimal.ZERO;
+                });
             }
+
+            return price;
         }
-    }
+
+
+        }
+
 
 
 

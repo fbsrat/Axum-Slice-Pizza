@@ -1,5 +1,7 @@
 package Pizza;
 
+import java.math.BigDecimal;
+
 public class RegularTopping extends PizzaTopping {
 
     // Constructor
@@ -9,8 +11,9 @@ public class RegularTopping extends PizzaTopping {
 
     // Calculate regular topping price
     @Override
-    public double getPrice(int size) {
-        return 0.0;
+    public BigDecimal getPrice(int size) {
+
+        return Price.REGULAR_TOPPING.getPrice();
     }
 
 

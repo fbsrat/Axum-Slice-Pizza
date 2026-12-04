@@ -1,6 +1,8 @@
 package Pizza;
 
+import java.math.BigDecimal;
+
 public interface Product {
-    double getPrice();
+    BigDecimal getPrice();
 
 }

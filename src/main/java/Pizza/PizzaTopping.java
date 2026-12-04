@@ -1,5 +1,5 @@
 package Pizza;
-
+import java.math.BigDecimal;
 public abstract class PizzaTopping {
 
         private String name;
@@ -29,7 +29,7 @@ public abstract class PizzaTopping {
         }
 
         // Abstract method
-        public abstract double getPrice(int size);
+        public abstract BigDecimal getPrice(int size);
 
         // Display topping details
         @Override

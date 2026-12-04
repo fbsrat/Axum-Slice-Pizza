@@ -1,11 +1,64 @@
+
+/*
+ * PIZZA LOADING SCREEN - MAIN CONCEPTS
+
+ * 1. Java Swing:
+ *    A built-in Java library used to create graphical user interfaces (GUI).
+
+ * 2. JPanel:
+ *    A Swing class that provides a drawing area.
+ *    I extended JPanel to create my own customized pizza animation.
+
+ * 3. JFrame:
+ *    A Swing class that creates the actual window.
+ *    JFrame holds my JPanel and displays it on the screen.
+
+ * 4. Graphics and Graphics2D:
+ *    Java classes used to draw shapes, text, and colors.
+ *    I used Graphics2D to design the pizza and its ingredients.
+
+ * 5. Object-Oriented Programming:
+ *    - Inheritance: Extending JPanel to reuse its functionality.
+ *    - Polymorphism: Overriding paintComponent() to customize drawing.
+ *    - Encapsulation: Keeping animation data in private fields.
+
+ * 6. Functional Programming:
+ *    I used streams and lambda expressions to process
+ *    pepperoni coordinates and handle timer events.
+
+ * 7. Event-Driven Programming:
+ *    I used a Swing Timer to trigger an event every second.
+ *    Each event increases the stage and requests a screen update.
+
+ * 8. Animation Logic:
+ *    The animation is created by combining conditional statements,
+ *    a timer, and repainting the panel.
+ *    Each stage adds another ingredient to the pizza.
+
+ * HOW THE OUTPUT IS GENERATED:
+ *
+ *    JFrame creates the window.
+ *    JPanel provides the drawing area.
+ *    Graphics2D draws the pizza.
+ *    Timer controls the animation.
+ *    Conditional statements determine which ingredients appear.
+ *    Repainting updates the screen until the animation is complete.
+ *
+
+ */
+
+
+
+
+
 package Pizza;
 
 import javax.swing.*;
 import java.awt.*;
-    public class PizzaLoadingScreen extends JPanel {
+import java.util.Arrays;
 
+public class PizzaLoadingScreen extends JPanel {
         private int stage = 0;
-
         private final String[] messages = {
                 "Preparing fresh dough...",
                 "Adding marinara sauce...",
@@ -65,10 +118,9 @@ import java.awt.*;
                         {220, 235}
                 };
 
-                for (int[] topping : toppings) {
-                    g2.fillOval(
-                            topping[0], topping[1], 30, 30);
-                }
+                Arrays.stream(toppings)
+                        .forEach(topping ->
+                                g2.fillOval(topping[0], topping[1], 30, 30));
             }
 
             // Basil

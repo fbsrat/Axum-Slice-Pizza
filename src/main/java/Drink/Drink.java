@@ -1,6 +1,8 @@
 package Drink;
-
+import Pizza.Price;
 import Pizza.Product;
+
+import java.math.BigDecimal;
 
 public class Drink implements Product {
 
@@ -43,21 +45,16 @@ public class Drink implements Product {
 
         // Calculate drink price
         @Override
-        public double getPrice() {
+        public BigDecimal getPrice() {
 
-            switch (size.toLowerCase()) {
-                case "small":
-                    return 2.00;
+            return switch (size.toLowerCase()) {
+                case "small" -> Price.SMALL_DRINK.getPrice();
+                case "medium" -> Price.MEDIUM_DRINK.getPrice();
+                case "large" -> Price.LARGE_DRINK.getPrice();
 
-                case "medium":
-                    return 2.50;
-
-                case "large":
-                    return 3.00;
-
-                default:
-                    throw new IllegalArgumentException("Invalid drink size");
-            }
+                default -> throw new IllegalArgumentException(
+                        "Invalid drink size");
+            };
         }
 
         // Display drink details

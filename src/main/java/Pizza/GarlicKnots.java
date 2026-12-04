@@ -1,9 +1,7 @@
 package Pizza;
-
+import java.math.BigDecimal;
 public class GarlicKnots implements Product {
-
         private int quantity;
-
         // Constructor
         public GarlicKnots(int quantity) {
             this.quantity = quantity;
@@ -21,10 +19,12 @@ public class GarlicKnots implements Product {
 
         // Calculate price
         @Override
-        public double getPrice() {
-            return quantity * 1.50;
-        }
 
+        public BigDecimal getPrice() {
+
+            return Price.GARLIC_KNOTS.getPrice()
+                    .multiply(BigDecimal.valueOf(quantity));
+        }
         // Display details
         @Override
         public String toString() {

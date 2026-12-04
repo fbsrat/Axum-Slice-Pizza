@@ -16,7 +16,7 @@ public class Main {
                 });
 
                 // Wait for the animation
-                Thread.sleep(5500);
+                Thread.sleep(6000);
             pizzaUserInterface ui = new pizzaUserInterface();
 
             ui.displayHomeScreen();

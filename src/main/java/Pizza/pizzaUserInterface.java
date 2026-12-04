@@ -1,5 +1,6 @@
 package Pizza;
 import Drink.Drink;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.Arrays;
@@ -66,11 +67,11 @@ public class pizzaUserInterface {
             System.out.println("\n===== ORDER SCREEN =====");
 
             String[] options = {
-                    CYAN + "🍕 Add Pizza.Pizza" + RESET,
-                    CYAN + "🥤 Add Drink.Drink" + RESET,
+                    CYAN + "🍕 Add Pizza" + RESET,
+                    CYAN + "🥤 Add Drink" + RESET,
                     CYAN + "🥖 Add Garlic Knots" + RESET,
                     CYAN + "💳 Checkout" + RESET,
-                    PURPLE + "⭐ Add Signature Pizza.Pizza" + RESET
+                    PURPLE + "⭐ Add Signature" + RESET
             };
 
 
@@ -263,8 +264,7 @@ public class pizzaUserInterface {
         };
 
         selectToppings(
-                pizza,
-                "Regular Toppings (Free)",
+                pizza, "Regular Toppings (Free)",
                 toppings,
                 RegularTopping::new
         );
@@ -282,31 +282,59 @@ public class pizzaUserInterface {
 
         System.out.println("0) Back to Topping Categories");
 
-        int choice = readChoice(
-                "Select topping: ", 0, options.length);
+        while (true) {
 
-        if (choice == 0) {
-            return;
+            System.out.print("Select toppings (e.g., 1,3,5): ");
+
+            String input = scanner.nextLine().trim();
+
+            if (input.equals("0")) {
+                return;
+            }
+
+            try {
+                List<Integer> choices = Arrays.stream(input.split(",", -1))
+                        .map(String::trim)
+                        .map(Integer::parseInt)
+                        .distinct()
+                        .collect(Collectors.toList());
+
+                boolean valid = choices.stream()
+                        .allMatch(choice ->
+                                choice >= 1 && choice <= options.length);
+
+                if (!valid) {
+                    System.out.println("Invalid choice. Try again.");
+                    continue;
+                }
+
+                choices.forEach(choice -> {
+
+                    String name = options[choice - 1];
+
+                    boolean extra = readYesNo(
+                            "Would you like extra " + name + "? (Y/N): ");
+
+                    T topping = factory.apply(name, extra);
+
+                    pizza.addTopping(topping);
+
+                    System.out.println(topping + " added successfully!");
+                });
+
+                System.out.println("Selected toppings: "
+                        + pizza.displayToppings());
+
+                System.out.printf(
+                        "Current pizza price: $%.2f%n",
+                        pizza.getPrice());
+
+                return;
+
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Try again.");
+            }
         }
-
-        String name = options[choice - 1];
-
-        // Invalid input repeats only the Yes/No question
-        boolean extra = readYesNo(
-                "Would you like extra " + name + "? (Y/N): ");
-
-        // Create topping using Generics and BiFunction
-        T topping = factory.apply(name, extra);
-
-        pizza.addTopping(topping);
-
-        System.out.println(topping + " added successfully!");
-        System.out.println("Selected toppings: "
-                + pizza.displayToppings());
-
-        System.out.printf(
-                "Current pizza price: $%.2f%n",
-                pizza.getPrice());
     }
 
     // 9. Select Sauces
@@ -801,33 +829,36 @@ public class pizzaUserInterface {
     }
     private void processCashPayment() {
 
-        double total = order.getTotalWithTax();
+        BigDecimal total = order.getTotalWithTax();
 
         System.out.printf("Amount due: $%.2f%n", total);
 
-        double cash = Stream.generate(() -> {
+        BigDecimal cash = Stream.generate(() -> {
 
                     System.out.print("Enter cash amount: $");
-                    double amount = scanner.nextDouble();
+
+                    BigDecimal amount = scanner.nextBigDecimal();
                     scanner.nextLine();
 
                     return amount;
                 })
                 .filter(amount -> {
 
-                    if (amount < total) {
+                    if (amount.compareTo(total) < 0) {
+
                         System.out.printf(
                                 "Insufficient cash. You need $%.2f more.%n",
-                                total - amount);
+                                total.subtract(amount));
+
                         return false;
                     }
 
-                    return Double.isFinite(amount);
+                    return true;
                 })
                 .findFirst()
                 .orElseThrow();
 
-        double change = cash - total;
+        BigDecimal change = cash.subtract(total);
 
         System.out.printf("Cash received: $%.2f%n", cash);
         System.out.printf("Change: $%.2f%n", change);

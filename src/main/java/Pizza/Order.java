@@ -1,8 +1,7 @@
 package Pizza;
-
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.stream.Collectors;
-import java.util.stream.DoubleStream;
 public class Order {
     private ArrayList<Product>products;
 
@@ -42,17 +41,24 @@ public class Order {
         products.remove(product);
     }
     // Calculate total price using Stream
-    public double getTotalPrice() {
+    public BigDecimal getTotalPrice() {
+
         return products.stream()
-                .mapToDouble(Product::getPrice)
-                .sum();
+                .map(Product::getPrice)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
-    public double getTax() {
-        return getTotalPrice() * 0.10;
+
+    // Calculate tax
+    public BigDecimal getTax() {
+
+        return getTotalPrice()
+                .multiply(Price.TAX_RATE.getPrice());
     }
-    public double getTotalWithTax() {
-        return DoubleStream.of(getTotalPrice(), getTax())
-                .sum();
+
+    // Calculate final total
+    public BigDecimal getTotalWithTax() {
+
+        return getTotalPrice().add(getTax());
     }
     // Check if order is empty
     public boolean isEmpty() {

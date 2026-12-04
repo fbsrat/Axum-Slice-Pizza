@@ -1,8 +1,7 @@
 package Pizza;
-
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.stream.Collectors;
-
 public class Pizza implements Product {
     private int size;
     private String crust;
@@ -84,25 +83,24 @@ public class Pizza implements Product {
     }
 
     // Calculate base pizza price
-    public double getBasePrice() {
-        switch (size) {
-            case 8:
-                return 8.50;
-            case 12:
-                return 12.00;
-            case 16:
-                return 16.50;
-            default:
-                throw new IllegalArgumentException("Invalid pizza size");
-        }
+    public BigDecimal getBasePrice() {
+        return switch (size) {
+            case 8 -> Price.SMALL_PIZZA.getPrice();
+            case 12 -> Price.MEDIUM_PIZZA.getPrice();
+            case 16 -> Price.LARGE_PIZZA.getPrice();
+            default -> throw new IllegalArgumentException("Invalid pizza size");
+        };
     }
 
     // Calculate total price using Streams
     @Override
-    public double getPrice() {
-        return getBasePrice() + toppings.stream()
-                .mapToDouble(topping -> topping.getPrice(size))
-                .sum();
+    public BigDecimal getPrice() {
+
+        BigDecimal toppingsPrice = toppings.stream()
+                .map(topping -> topping.getPrice(size))
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        return getBasePrice().add(toppingsPrice);
     }
 
     // Display toppings using Streams
